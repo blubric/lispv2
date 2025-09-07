@@ -1,0 +1,50 @@
+;; answers
+
+;; triangular number
+(defun triangular (n)
+  (if (= n 1)
+      1
+      (+ n (triangular (- n 1)))))
+
+;; power function
+(defun power (b e)
+  (if (= e 0)
+      1
+      (* b (power b (- e 1)))))
+
+;; binomial coefficient
+(defun binomial (n r)
+  (cond ((= r 0) 1)
+        ((= r n) 1)
+        (t (+ (binomial (- n 1) (- r 1))
+              (binomial (- n 1) r)))))
+
+;; sum of a list
+(defun sum (lst)
+  (if (null lst)
+      0
+      (+ (car lst) (sum (cdr lst)))))
+
+;; last element
+(defun my-last (lst)
+  (cond ((null lst) nil)
+        ((null (cdr lst)) lst)
+        (t (my-last (cdr lst)))))
+
+;; butlast
+(defun my-butlast (lst)
+  (cond ((null lst) nil)
+        ((null (cdr lst)) nil)
+        (t (cons (car lst) (my-butlast (cdr lst))))))
+
+;; union
+(defun my-union (l1 l2)
+  (cond ((null l1) l2)
+        ((member (car l1) l2) (my-union (cdr l1) l2))
+        (t (cons (car l1) (my-union (cdr l1) l2)))))
+
+;; difference
+(defun my-difference (l1 l2)
+  (cond ((null l1) nil)
+        ((member (car l1) l2) (my-difference (cdr l1) l2))
+        (t (cons (car l1) (my-difference (cdr l1) l2)))))
